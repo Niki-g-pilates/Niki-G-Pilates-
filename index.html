@@ -378,7 +378,6 @@
             <div class="schedule-list-label">Weekly Class Schedule</div>
             <ul class="schedule-list">
               <li>Pilates & Strength — Tuesdays at 6:15 PM at Goring Methodist Church Hall (Bury Drive)</li>
-              <li>Pilates — Thursdays at 9:15 AM at Goring Methodist Church Hall (Bury Drive)</li>
               <li>Pilates — Fridays at 11:00 AM at Angmering Community Centre</li>
             </ul>
           </div>
@@ -431,18 +430,18 @@
               <button class="row-book-btn" onclick="openMasterBooking('8-Week Extended Membership')">Details / Booking</button>
             </div>
 
-            <!-- FIRST CLASS FREE -->
+            <!-- TRIAL CLASS (£6) -->
             <div class="membership-card">
-              <div class="membership-name">First Class Free</div>
-              <div class="membership-price">Free</div>
-              <div class="membership-cycle">Introductory Taster Session</div>
+              <div class="membership-name">Trial Class</div>
+              <div class="membership-price">£6</div>
+              <div class="membership-cycle">Single Trial Session</div>
               <ul class="membership-features">
-                <li>Try a 50-minute class for free</li>
+                <li>Single 50-minute trial class</li>
                 <li>Experience Pilates & strength first-hand</li>
                 <li>Choice of Goring or Angmering</li>
                 <li>Subject to space availability</li>
               </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('First Class Free')">Details / Booking</button>
+              <button class="row-book-btn" onclick="openMasterBooking('Trial Class')">Details / Booking</button>
             </div>
 
           </div>
@@ -513,9 +512,7 @@
           <label for="booking-venue">Select Venue & Session Time *</label>
           <select id="booking-venue" name="Preferred Venue and Time" required>
             <option value="Goring Tuesday 6:15 PM (Methodist Church Hall)">Goring Methodist Church Hall — Tuesdays at 6:15 PM (Pilates & Strength)</option>
-            <option value="Goring Thursday 9:15 AM (Methodist Church Hall)">Goring Methodist Church Hall — Thursdays at 9:15 AM (Pilates)</option>
             <option value="Angmering Friday 11:00 AM (Community Centre)">Angmering Community Centre — Fridays at 11:00 AM (Pilates)</option>
-            <option value="Goring Wednesday 10:00 AM (Pregnancy Pilates)">Goring Methodist Church Hall — Wednesdays at 10:00 AM (Pregnancy)</option>
           </select>
         </div>
 
@@ -651,11 +648,11 @@
           { label: '8-Week Membership — £88 (Valid 10 Weeks)', value: '8-Week Membership (£88)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
         ]
       },
-      'First Class Free': {
-        time: 'Single Introductory Session (50 Mins)',
-        description: 'Enjoy your first class free with no payment required upfront.',
+      'Trial Class': {
+        time: 'Single Trial Session (50 Mins)',
+        description: 'Try a single 50-minute class for £6 to experience Pilates and strength training first-hand.',
         passes: [
-          { label: 'First Class Free — £0 (No Payment Link)', value: 'First Class Free (£0)', stripeUrl: '' }
+          { label: 'Trial Class — £6', value: 'Trial Class (£6)', stripeUrl: 'https://buy.stripe.com/7sYeVf6Lzdyo4UbcqM7N60o' }
         ]
       }
     };
@@ -667,7 +664,7 @@
       const hasStripe = selectedOption && selectedOption.dataset.stripeUrl;
       submitBtn.innerText = hasStripe
         ? "Complete Registration & Pay via Stripe →"
-        : "Complete Free Class Registration →";
+        : "Complete Registration →";
     }
 
     // OPEN MASTER BOOKING MODAL FOR EXACT PACKAGE
@@ -709,7 +706,7 @@
 
     function toggleInjuriesBox(show) { document.getElementById('injuries-details-group').style.display = show ? 'block' : 'none'; }
 
-    // FORM SUBMISSION & OPTIONAL STRIPE REDIRECT
+    // FORM SUBMISSION & STRIPE REDIRECT
     document.getElementById('masterBookingForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       
@@ -734,7 +731,7 @@
           if (targetStripeUrl) {
             window.location.href = targetStripeUrl;
           } else {
-            alert("Thank you! Your registration for your First Class Free has been submitted.");
+            alert("Thank you! Your registration has been submitted.");
             this.reset();
             submitBtn.disabled = false;
             closeMasterModal();
