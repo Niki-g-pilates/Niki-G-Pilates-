@@ -189,7 +189,7 @@
     .strip-white { background-color: #FFFFFF; color: var(--text-dark); }
     .strip-rose { background-color: #F7EBE8; color: var(--primary-dark); }
     .strip-dark { background-color: var(--primary-dark); color: var(--text-light); }
-    .strip-content { max-width: 850px; margin: 0 auto; }
+    .strip-content { max-width: 920px; margin: 0 auto; }
     
     .section-title { 
       font-size: 1.7rem; 
@@ -239,7 +239,7 @@
     .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
     .membership-card { background: #FFFFFF; border: 2px solid var(--border-color); border-radius: 8px; padding: 2rem 1.5rem; text-align: center; position: relative; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
     .membership-card.featured { border-color: var(--primary-rose); box-shadow: 0 4px 20px rgba(201, 157, 151, 0.2); }
-    .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary-rose); color: white; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 0.2rem 0.8rem; border-radius: 12px; }
+    .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary-rose); color: white; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 0.2rem 0.8rem; border-radius: 12px; white-space: nowrap; }
     .membership-name { font-family: var(--font-heading); font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 0.5rem; }
     .membership-price { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.2rem; }
     .membership-cycle { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1.2rem; }
@@ -332,7 +332,7 @@
         </div>
       </section>
 
-      <!-- UPDATED INTRO SECTION (EXACT WORDING PRESERVED) -->
+      <!-- INTRO SECTION (EXACT WORDING PRESERVED) -->
       <section class="intro-section">
         <div class="intro-content">
           <div class="intro-brand-script">Niki G Pilates</div>
@@ -373,21 +373,22 @@
         <div class="strip-content">
           <h2 class="section-title">CLASSES AND BOOKING</h2>
           
-          <!-- WEEKLY CLASS SCHEDULE LIST (PLACED RIGHT AFTER "START HERE.") -->
+          <!-- WEEKLY CLASS SCHEDULE LIST -->
           <div class="schedule-list-container">
             <div class="schedule-list-label">Weekly Class Schedule</div>
             <ul class="schedule-list">
               <li>Pilates & Strength — Tuesdays at 6:15 PM at Goring Methodist Church Hall (Bury Drive)</li>
+              <li>Beginners Pilates — Wednesdays at 9:15 AM at Goring Methodist Church Hall (Starts 7th Jan)</li>
               <li>Pilates — Fridays at 11:00 AM at Angmering Community Centre</li>
             </ul>
           </div>
 
           <h3 class="subsection-title">Select Your Package</h3>
 
-          <!-- MEMBERSHIPS & COURSE OPTIONS GRID (5-WEEK BLOCK FIRST) -->
+          <!-- MEMBERSHIPS & COURSE OPTIONS GRID -->
           <div class="membership-grid">
             
-            <!-- 5-WEEK INTRODUCTORY COURSE (FIRST) -->
+            <!-- 5-WEEK INTRODUCTORY PILATES & STRENGTH COURSE -->
             <div class="membership-card featured">
               <div class="badge-popular">Ideal Starter</div>
               <div class="membership-name">5-Week Intro Pilates & Strength</div>
@@ -400,6 +401,21 @@
                 <li>Choice of Goring or Angmering sessions</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('5-Week Introductory Pilates & Strength Course')">Details / Booking</button>
+            </div>
+
+            <!-- BEGINNERS PILATES 5-WEEK BLOCK -->
+            <div class="membership-card featured">
+              <div class="badge-popular">Starts Weds 7th Jan</div>
+              <div class="membership-name">Beginners Pilates</div>
+              <div class="membership-price">£55</div>
+              <div class="membership-cycle">5 Consecutive Weeks (Upfront)</div>
+              <ul class="membership-features">
+                <li>Five 50-minute beginner classes</li>
+                <li>Wednesdays at 9:15 AM (Starts 7th Jan)</li>
+                <li>Learn Pilates basics & fundamentals</li>
+                <li>Small class size for personal guidance</li>
+              </ul>
+              <button class="row-book-btn" onclick="openMasterBooking('Beginners Pilates')">Details / Booking</button>
             </div>
 
             <!-- ESSENTIAL MEMBERSHIP (£45 MONTHLY RECURRING) -->
@@ -512,6 +528,7 @@
           <label for="booking-venue">Select Venue & Session Time *</label>
           <select id="booking-venue" name="Preferred Venue and Time" required>
             <option value="Goring Tuesday 6:15 PM (Methodist Church Hall)">Goring Methodist Church Hall — Tuesdays at 6:15 PM (Pilates & Strength)</option>
+            <option value="Goring Wednesday 9:15 AM (Beginners Pilates - Starts 7th Jan)">Goring Methodist Church Hall — Wednesdays at 9:15 AM (Beginners Pilates - Starts 7th Jan)</option>
             <option value="Angmering Friday 11:00 AM (Community Centre)">Angmering Community Centre — Fridays at 11:00 AM (Pilates)</option>
           </select>
         </div>
@@ -634,6 +651,15 @@
           { label: '5-Week Intro Course — £55 (Upfront)', value: '5-Week Intro Course (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
         ]
       },
+      'Beginners Pilates': {
+        time: '5 Consecutive Weekly Classes — Starts Wednesdays at 9:15 AM (7th Jan)',
+        description: 'My 5-week beginner course is the perfect place to learn the basics and fundamentals of Pilates. I teach at a slow, steady pace, gradually building on the previous week\'s exercises and knowledge so you never feel rushed. I keep class sizes small to ensure you get plenty of personal guidance and opportunity to ask questions.',
+        defaultVenue: 'Goring Wednesday 9:15 AM (Beginners Pilates - Starts 7th Jan)',
+        defaultDate: '2027-01-07',
+        passes: [
+          { label: 'Beginners Pilates 5-Week Block — £55 (Upfront)', value: 'Beginners Pilates 5-Week Block (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
+        ]
+      },
       'Essential Monthly Membership': {
         time: '4 Classes per Month (1 per Week)',
         description: 'Monthly recurring membership reserving your regular weekly spot. Ideal for maintaining ongoing physical strength and consistency.',
@@ -673,7 +699,16 @@
       if (!data) return;
 
       document.getElementById('form-class-input').value = className;
-      document.getElementById('booking-start-date').value = new Date().toISOString().split('T')[0];
+
+      // Pre-select venue & start date if package specifies defaults
+      const venueSelect = document.getElementById('booking-venue');
+      if (data.defaultVenue) {
+        venueSelect.value = data.defaultVenue;
+      } else {
+        venueSelect.selectedIndex = 0;
+      }
+
+      document.getElementById('booking-start-date').value = data.defaultDate || new Date().toISOString().split('T')[0];
 
       // Set Banner Details in Modal
       document.getElementById('chosen-class-banner-text').innerHTML = `
