@@ -446,6 +446,20 @@
               <button class="row-book-btn" onclick="openMasterBooking('8-Week Extended Membership')">Details / Booking</button>
             </div>
 
+            <!-- ANGMERING PAYG (£9) -->
+            <div class="membership-card">
+              <div class="membership-name">Angmering PAYG</div>
+              <div class="membership-price">£9</div>
+              <div class="membership-cycle">Single Drop-In Session</div>
+              <ul class="membership-features">
+                <li>Single 50-minute Pilates class</li>
+                <li>Fridays at 11:00 AM</li>
+                <li>Angmering Community Centre</li>
+                <li>Pay as you go flexibility</li>
+              </ul>
+              <button class="row-book-btn" onclick="openMasterBooking('Angmering PAYG')">Details / Booking</button>
+            </div>
+
             <!-- TRIAL CLASS (£6) -->
             <div class="membership-card">
               <div class="membership-name">Trial Class</div>
@@ -672,6 +686,14 @@
         description: 'Extended regular membership package providing 8 class credits valid over 10 weeks.',
         passes: [
           { label: '8-Week Membership — £88 (Valid 10 Weeks)', value: '8-Week Membership (£88)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
+        ]
+      },
+      'Angmering PAYG': {
+        time: 'Single Drop-In Session — Fridays at 11:00 AM',
+        description: 'Pay-as-you-go single session at Angmering Community Centre on Fridays at 11:00 AM.',
+        defaultVenue: 'Angmering Friday 11:00 AM (Community Centre)',
+        passes: [
+          { label: 'Angmering PAYG — £9', value: 'Angmering PAYG (£9)', stripeUrl: 'https://buy.stripe.com/eVq14pgm91PG3Q72Qc7N60p' }
         ]
       },
       'Trial Class': {
