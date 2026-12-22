@@ -203,6 +203,20 @@
 
     .subsection-title { font-size: 1.3rem; font-weight: 600; text-align: center; margin-top: 1.5rem; margin-bottom: 0.8rem; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 1px; }
 
+    /* NEW JOINER NOTICE */
+    .new-joiner-notice {
+      max-width: 720px;
+      margin: 0 auto 1.8rem auto;
+      padding: 1.1rem 1.4rem;
+      background-color: #F7EBE8;
+      border-left: 4px solid var(--primary-rose);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      line-height: 1.6;
+    }
+
     /* SCHEDULE ITEM LIST FORMAT */
     .schedule-list-container {
       max-width: 720px;
@@ -378,9 +392,13 @@
             <div class="schedule-list-label">Weekly Class Schedule</div>
             <ul class="schedule-list">
               <li>Pilates & Strength — Tuesdays at 6:15 PM at Goring Methodist Church Hall (Bury Drive)</li>
-              <li>Beginners Pilates — Wednesdays at 9:15 AM at Goring Methodist Church Hall (Starts 7th Jan)</li>
+              <li>Beginners Pilates — Wednesdays at 9:30 AM at Goring Methodist Church Hall (Starts 7th Jan)</li>
               <li>Pilates — Fridays at 11:00 AM at Angmering Community Centre</li>
             </ul>
+          </div>
+
+          <div class="new-joiner-notice">
+            <strong>New to Niki G Pilates?</strong> All new members initially sign up for a <strong>5-week introductory course</strong> before moving onto a rolling monthly membership to help you stay consistent and keep progressing.
           </div>
 
           <h3 class="subsection-title">Select Your Package</h3>
@@ -411,7 +429,7 @@
               <div class="membership-cycle">5 Consecutive Weeks (Upfront)</div>
               <ul class="membership-features">
                 <li>Five 50-minute beginner classes</li>
-                <li>Wednesdays at 9:15 AM (Starts 7th Jan)</li>
+                <li>Wednesdays at 9:30 AM (Starts 7th Jan)</li>
                 <li>Learn Pilates basics & fundamentals</li>
                 <li>Small class size for personal guidance</li>
               </ul>
@@ -432,18 +450,18 @@
               <button class="row-book-btn" onclick="openMasterBooking('Essential Monthly Membership')">Details / Booking</button>
             </div>
 
-            <!-- 8-WEEK EXTENDED MEMBERSHIP (£88 VALID 10 WEEKS) -->
+            <!-- 8-CLASS PASS (£80) -->
             <div class="membership-card">
-              <div class="membership-name">8-Week Membership</div>
-              <div class="membership-price">£88</div>
-              <div class="membership-cycle">8 Classes (Valid 10 Weeks)</div>
+              <div class="membership-name">8-Class Pass</div>
+              <div class="membership-price">£80</div>
+              <div class="membership-cycle">Valid for 3 Months from Purchase</div>
               <ul class="membership-features">
-                <li>8 classes to use over 10 weeks</li>
-                <li>Secured weekly space</li>
-                <li>Added flexibility for missed weeks</li>
-                <li>Choice of venue</li>
+                <li>8 classes valid for 3 months from purchase date</li>
+                <li>Use your 8 classes at either venue</li>
+                <li>Flexible scheduling</li>
+                <li>Choice of Goring or Angmering</li>
               </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('8-Week Extended Membership')">Details / Booking</button>
+              <button class="row-book-btn" onclick="openMasterBooking('8-Class Pass')">Details / Booking</button>
             </div>
 
             <!-- ANGMERING PAYG (£9) -->
@@ -542,7 +560,7 @@
           <label for="booking-venue">Select Venue & Session Time *</label>
           <select id="booking-venue" name="Preferred Venue and Time" required>
             <option value="Goring Tuesday 6:15 PM (Methodist Church Hall)">Goring Methodist Church Hall — Tuesdays at 6:15 PM (Pilates & Strength)</option>
-            <option value="Goring Wednesday 9:15 AM (Beginners Pilates - Starts 7th Jan)">Goring Methodist Church Hall — Wednesdays at 9:15 AM (Beginners Pilates - Starts 7th Jan)</option>
+            <option value="Goring Wednesday 9:30 AM (Beginners Pilates - Starts 7th Jan)">Goring Methodist Church Hall — Wednesdays at 9:30 AM (Beginners Pilates - Starts 7th Jan)</option>
             <option value="Angmering Friday 11:00 AM (Community Centre)">Angmering Community Centre — Fridays at 11:00 AM (Pilates)</option>
           </select>
         </div>
@@ -660,15 +678,15 @@
     const allClassData = {
       '5-Week Introductory Pilates & Strength Course': {
         time: '5 Consecutive Weekly Classes (50 Mins Each)',
-        description: 'An ideal introduction for anyone wanting to build strength, improve mobility and develop confidence with Pilates. Includes five 50-minute classes (one per week).',
+        description: 'An ideal introduction for anyone wanting to build strength, improve mobility and develop confidence with Pilates. Includes five 50-minute classes (one per week). New members initially start with a 5-week course before moving onto a rolling monthly membership.',
         passes: [
           { label: '5-Week Intro Course — £55 (Upfront)', value: '5-Week Intro Course (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
         ]
       },
       'Beginners Pilates': {
-        time: '5 Consecutive Weekly Classes — Starts Wednesdays at 9:15 AM (7th Jan)',
-        description: 'My 5-week beginner course is the perfect place to learn the basics and fundamentals of Pilates. I teach at a slow, steady pace, gradually building on the previous week\'s exercises and knowledge so you never feel rushed. I keep class sizes small to ensure you get plenty of personal guidance and opportunity to ask questions.',
-        defaultVenue: 'Goring Wednesday 9:15 AM (Beginners Pilates - Starts 7th Jan)',
+        time: '5 Consecutive Weekly Classes — Starts Wednesdays at 9:30 AM (7th Jan)',
+        description: 'My 5-week beginner course is the perfect place to learn the basics and fundamentals of Pilates. I teach at a slow, steady pace, gradually building on the previous week\'s exercises and knowledge so you never feel rushed. I keep class sizes small to ensure you get plenty of personal guidance and opportunity to ask questions. New members initially start with this 5-week course before moving onto a rolling monthly membership.',
+        defaultVenue: 'Goring Wednesday 9:30 AM (Beginners Pilates - Starts 7th Jan)',
         defaultDate: '2027-01-07',
         passes: [
           { label: 'Beginners Pilates 5-Week Block — £55 (Upfront)', value: 'Beginners Pilates 5-Week Block (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
@@ -676,16 +694,16 @@
       },
       'Essential Monthly Membership': {
         time: '4 Classes per Month (1 per Week)',
-        description: 'Monthly recurring membership reserving your regular weekly spot. Ideal for maintaining ongoing physical strength and consistency.',
+        description: 'Monthly recurring membership reserving your regular weekly spot. Ideal for maintaining ongoing physical strength and consistency after your initial 5-week course.',
         passes: [
           { label: 'Essential Membership — £45/month (Recurring)', value: 'Essential Membership (£45/mo)', stripeUrl: 'https://buy.stripe.com/cNi28tc5Tcuk4Ub0I47N60n' }
         ]
       },
-      '8-Week Extended Membership': {
-        time: '8 Classes (Valid for 10 Weeks)',
-        description: 'Extended regular membership package providing 8 class credits valid over 10 weeks.',
+      '8-Class Pass': {
+        time: 'Valid for 3 Months from Purchase Date',
+        description: 'Valid for 3 months from purchase date. Use your 8 classes at either venue.',
         passes: [
-          { label: '8-Week Membership — £88 (Valid 10 Weeks)', value: '8-Week Membership (£88)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
+          { label: '8-Class Pass — £80 (Valid 3 Months)', value: '8-Class Pass (£80)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
         ]
       },
       'Angmering PAYG': {
