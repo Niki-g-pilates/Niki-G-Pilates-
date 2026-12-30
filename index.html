@@ -416,7 +416,7 @@
                 <li>Five 50-minute classes</li>
                 <li>One class per week</li>
                 <li>Build strength, mobility & confidence</li>
-                <li>Choice of Goring or Angmering sessions</li>
+                <li>Goring Methodist Church Hall (Tuesdays 6:15 PM)</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('5-Week Introductory Pilates & Strength Course')">Details / Booking</button>
             </div>
@@ -434,6 +434,20 @@
                 <li>Small class size for personal guidance</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('Beginners Pilates')">Details / Booking</button>
+            </div>
+
+            <!-- ANGMERING PAYG (£9) - MOVED BEFORE ESSENTIAL MEMBERSHIP -->
+            <div class="membership-card">
+              <div class="membership-name">Angmering PAYG</div>
+              <div class="membership-price">£9</div>
+              <div class="membership-cycle">Single Drop-In Session</div>
+              <ul class="membership-features">
+                <li>Single 50-minute Pilates class</li>
+                <li>Fridays at 11:00 AM</li>
+                <li>Angmering Community Centre</li>
+                <li>Pay as you go flexibility</li>
+              </ul>
+              <button class="row-book-btn" onclick="openMasterBooking('Angmering PAYG')">Details / Booking</button>
             </div>
 
             <!-- ESSENTIAL MEMBERSHIP (£45 MONTHLY RECURRING) -->
@@ -462,20 +476,6 @@
                 <li>Choice of Goring or Angmering</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('8-Class Pass')">Details / Booking</button>
-            </div>
-
-            <!-- ANGMERING PAYG (£9) -->
-            <div class="membership-card">
-              <div class="membership-name">Angmering PAYG</div>
-              <div class="membership-price">£9</div>
-              <div class="membership-cycle">Single Drop-In Session</div>
-              <ul class="membership-features">
-                <li>Single 50-minute Pilates class</li>
-                <li>Fridays at 11:00 AM</li>
-                <li>Angmering Community Centre</li>
-                <li>Pay as you go flexibility</li>
-              </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('Angmering PAYG')">Details / Booking</button>
             </div>
 
             <!-- TRIAL CLASS (£6) -->
@@ -674,11 +674,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // VENUE DROPDOWN OPTIONS
+    const allVenueOptions = [
+      { value: 'Goring Tuesday 6:15 PM (Methodist Church Hall)', label: 'Goring Methodist Church Hall — Tuesdays at 6:15 PM (Pilates & Strength)' },
+      { value: 'Goring Wednesday 9:30 AM (Beginners Pilates - Starts 7th Jan)', label: 'Goring Methodist Church Hall — Wednesdays at 9:30 AM (Beginners Pilates - Starts 7th Jan)' },
+      { value: 'Angmering Friday 11:00 AM (Community Centre)', label: 'Angmering Community Centre — Fridays at 11:00 AM (Pilates)' }
+    ];
+
     // MASTER CLASS DEFINITIONS WITH DESCRIPTIONS & PAYMENT LINKS
     const allClassData = {
       '5-Week Introductory Pilates & Strength Course': {
         time: '5 Consecutive Weekly Classes (50 Mins Each)',
         description: 'An ideal introduction for anyone wanting to build strength, improve mobility and develop confidence with Pilates. Includes five 50-minute classes (one per week). New members initially start with a 5-week course before moving onto a rolling monthly membership.',
+        allowedVenues: ['Goring Tuesday 6:15 PM (Methodist Church Hall)'],
+        defaultVenue: 'Goring Tuesday 6:15 PM (Methodist Church Hall)',
         passes: [
           { label: '5-Week Intro Course — £55 (Upfront)', value: '5-Week Intro Course (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
         ]
@@ -690,6 +699,15 @@
         defaultDate: '2027-01-07',
         passes: [
           { label: 'Beginners Pilates 5-Week Block — £55 (Upfront)', value: 'Beginners Pilates 5-Week Block (£55)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' }
+        ]
+      },
+      'Angmering PAYG': {
+        time: 'Single Drop-In Session — Fridays at 11:00 AM',
+        description: 'Pay-as-you-go single Pilates session at Angmering Community Centre on Fridays at 11:00 AM.',
+        allowedVenues: ['Angmering Friday 11:00 AM (Community Centre)'],
+        defaultVenue: 'Angmering Friday 11:00 AM (Community Centre)',
+        passes: [
+          { label: 'Angmering PAYG — £9', value: 'Angmering PAYG (£9)', stripeUrl: 'https://buy.stripe.com/eVq14pgm91PG3Q72Qc7N60p' }
         ]
       },
       'Essential Monthly Membership': {
@@ -704,14 +722,6 @@
         description: 'Valid for 3 months from purchase date. Use your 8 classes at either venue.',
         passes: [
           { label: '8-Class Pass — £80 (Valid 3 Months)', value: '8-Class Pass (£80)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
-        ]
-      },
-      'Angmering PAYG': {
-        time: 'Single Drop-In Session — Fridays at 11:00 AM',
-        description: 'Pay-as-you-go single session at Angmering Community Centre on Fridays at 11:00 AM.',
-        defaultVenue: 'Angmering Friday 11:00 AM (Community Centre)',
-        passes: [
-          { label: 'Angmering PAYG — £9', value: 'Angmering PAYG (£9)', stripeUrl: 'https://buy.stripe.com/eVq14pgm91PG3Q72Qc7N60p' }
         ]
       },
       'Trial Class': {
@@ -740,8 +750,20 @@
 
       document.getElementById('form-class-input').value = className;
 
-      // Pre-select venue & start date if package specifies defaults
+      // Populate Venue Dropdown based on allowedVenues (removes Angmering for Pilates & Strength 5-week course)
       const venueSelect = document.getElementById('booking-venue');
+      venueSelect.innerHTML = '';
+      const venuesToShow = data.allowedVenues
+        ? allVenueOptions.filter(v => data.allowedVenues.includes(v.value))
+        : allVenueOptions;
+
+      venuesToShow.forEach(v => {
+        const optionEl = document.createElement('option');
+        optionEl.value = v.value;
+        optionEl.textContent = v.label;
+        venueSelect.appendChild(optionEl);
+      });
+
       if (data.defaultVenue) {
         venueSelect.value = data.defaultVenue;
       } else {
