@@ -264,11 +264,24 @@
       font-weight: 600;
       padding: 0.3rem 0.65rem;
       border-radius: 4px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.65rem;
       line-height: 1.35;
     }
-    .membership-price { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.2rem; }
-    .membership-cycle { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1.2rem; }
+    .card-meta-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .membership-price { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.35rem; }
+    .card-next-step {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-green);
+      background: var(--bg-stone);
+      border-radius: 4px;
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 1.2rem;
+    }
     .membership-features { list-style: none; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dark); text-align: left; }
     .membership-features li { padding: 0.4rem 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 0.5rem; }
     .membership-features li:last-child { border-bottom: none; }
@@ -417,18 +430,19 @@
 
           <!-- MEMBERSHIPS & COURSE OPTIONS GRID -->
           <div class="membership-grid">
-            
+
             <!-- 5-WEEK INTRODUCTORY PILATES & STRENGTH COURSE (GORING) -->
             <div class="membership-card featured">
-              <div class="badge-popular">Ideal Starter</div>
+              <div class="badge-popular">Start Here</div>
               <div class="membership-name">5-Week Intro Pilates & Strength</div>
               <div class="card-location">Goring Methodist Church • Tue 6:15 PM</div>
+              <div class="card-meta-line">Format: 5-Week Intro Course (5 × 50 mins)</div>
               <div class="membership-price">£55</div>
-              <div class="membership-cycle">5 Consecutive Weeks (Upfront)</div>
+              <div class="card-next-step">Next step: Option to join £45/mo Essential Membership</div>
               <ul class="membership-features">
-                <li>Five 50-minute classes</li>
-                <li>One class per week</li>
-                <li>Build strength, mobility & confidence</li>
+                <li>Five consecutive 50-minute classes</li>
+                <li>One class per week (Tuesdays 6:15 PM)</li>
+                <li>Pilates fundamentals & light hand weights</li>
                 <li>Goring Methodist Church</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('5-Week Introductory Pilates & Strength Course')">Details / Booking</button>
@@ -436,16 +450,17 @@
 
             <!-- 5-WEEK INTRODUCTORY PILATES & STRENGTH COURSE (ANGMERING) -->
             <div class="membership-card featured">
-              <div class="badge-popular">Ideal Starter</div>
+              <div class="badge-popular">Start Here</div>
               <div class="membership-name">5-Week Intro Pilates & Strength</div>
               <div class="card-location">Angmering Community Centre • Fri 11:00 AM</div>
+              <div class="card-meta-line">Format: 5-Week Intro Course (5 × 50 mins)</div>
               <div class="membership-price">£55</div>
-              <div class="membership-cycle">5-Week Intro or £10 PAYG</div>
+              <div class="card-next-step">Next step: Option to join £45/mo Essential Membership</div>
               <ul class="membership-features">
-                <li>Five 50-minute classes</li>
-                <li>One class per week</li>
-                <li>Build strength, mobility & confidence</li>
-                <li>£10 Pay As You Go option in booking menu</li>
+                <li>Five consecutive 50-minute classes</li>
+                <li>One class per week (Fridays 11:00 AM)</li>
+                <li>Pilates fundamentals & light hand weights</li>
+                <li>Angmering Community Centre (£10 PAYG in booking menu)</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('5-Week Introductory Pilates & Strength Course (Angmering)')">Details / Booking</button>
             </div>
@@ -455,13 +470,14 @@
               <div class="badge-popular">Starts Weds 7th Jan</div>
               <div class="membership-name">Beginners Pilates</div>
               <div class="card-location">Keystone Community Church • Wed 9:30 AM</div>
+              <div class="card-meta-line">Format: 5-Week Intro Course (5 × 50 mins)</div>
               <div class="membership-price">£55</div>
-              <div class="membership-cycle">5 Consecutive Weeks (Upfront)</div>
+              <div class="card-next-step">Next step: Option to join £45/mo Essential Membership</div>
               <ul class="membership-features">
-                <li>Five 50-minute beginner classes</li>
-                <li>Wednesdays at 9:30 AM (Starts 7th Jan)</li>
+                <li>Five consecutive 50-minute classes</li>
+                <li>One class per week (Wednesdays 9:30 AM)</li>
                 <li>Learn Pilates basics & fundamentals</li>
-                <li>Small class size for personal guidance</li>
+                <li>Keystone Community Church</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('Beginners Pilates')">Details / Booking</button>
             </div>
@@ -470,11 +486,12 @@
             <div class="membership-card">
               <div class="membership-name">Essential Membership</div>
               <div class="card-location">Goring Methodist Church or Angmering Community Centre</div>
+              <div class="card-meta-line">Format: Ongoing Monthly Membership (4 classes/mo)</div>
               <div class="membership-price">£45</div>
-              <div class="membership-cycle">4 Classes / Month (Recurring)</div>
+              <div class="card-next-step">Next step: Rolling monthly auto-renew (1 class/week)</div>
               <ul class="membership-features">
-                <li>1 class per week</li>
                 <li>Reserved regular weekly spot</li>
+                <li>One 50-minute class per week</li>
                 <li>Choice of Goring or Angmering</li>
                 <li>Convenient monthly auto-renew</li>
               </ul>
@@ -485,13 +502,14 @@
             <div class="membership-card">
               <div class="membership-name">8-Class Pass</div>
               <div class="card-location">Goring Methodist Church or Angmering Community Centre</div>
+              <div class="card-meta-line">Format: Flexible 8-Class Pack</div>
               <div class="membership-price">£80</div>
-              <div class="membership-cycle">Valid for 3 Months from Purchase</div>
+              <div class="card-next-step">Next step: Valid 3 months from purchase date</div>
               <ul class="membership-features">
-                <li>8 classes valid for 3 months from purchase date</li>
-                <li>Use your 8 classes at either venue</li>
-                <li>Flexible scheduling</li>
-                <li>Choice of Goring or Angmering</li>
+                <li>Eight 50-minute classes (£10/class)</li>
+                <li>Use flexibly across Goring or Angmering</li>
+                <li>No weekly tie-in required</li>
+                <li>Valid for 3 months from purchase</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('8-Class Pass')">Details / Booking</button>
             </div>
@@ -500,8 +518,9 @@
             <div class="membership-card">
               <div class="membership-name">Trial Class</div>
               <div class="card-location">Goring Methodist Church or Angmering Community Centre</div>
+              <div class="card-meta-line">Format: Single Taster Session (1 × 50 mins)</div>
               <div class="membership-price">£6</div>
-              <div class="membership-cycle">Single Trial Session</div>
+              <div class="card-next-step">Next step: Move onto a 5-Week Intro Course</div>
               <ul class="membership-features">
                 <li>Single 50-minute trial class</li>
                 <li>Experience Pilates first-hand</li>
