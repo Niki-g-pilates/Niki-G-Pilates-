@@ -411,7 +411,7 @@
             <div class="schedule-list-label">Weekly Class Schedule</div>
             <ul class="schedule-list">
               <li>4-Week Pilates & Strength — Goring Methodist Church (Tuesdays at 6:15 PM)</li>
-              <li>Beginners Pilates — Keystone Community Church (Wednesdays at 9:30 AM, starts 7th Jan)</li>
+              <li>4-Week Pilates & Strength — Keystone Community Church (Wednesdays at 9:30 AM, starts 7th Jan)</li>
               <li>4-Week Pilates & Strength — Angmering Community Centre (Fridays at 11:00 AM)</li>
             </ul>
           </div>
@@ -459,10 +459,10 @@
               <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Angmering)')">Details / Booking</button>
             </div>
 
-            <!-- BEGINNERS PILATES (KEYSTONE) -->
+            <!-- 4-WEEK PILATES & STRENGTH (KEYSTONE) -->
             <div class="membership-card featured">
               <div class="badge-popular">Starts Weds 7th Jan</div>
-              <div class="membership-name">Beginners Pilates</div>
+              <div class="membership-name">4-Week Pilates & Strength</div>
               <div class="card-location">Keystone Community Church • Wed 9:30 AM</div>
               <div class="card-meta-line">Format: 4-Week Block (Valid 5 Weeks)</div>
               <div class="membership-price">£45</div>
@@ -470,10 +470,10 @@
               <ul class="membership-features">
                 <li>1st class free • start any week</li>
                 <li>Valid for 5 weeks from start date</li>
-                <li>Learn Pilates basics & fundamentals</li>
+                <li>4-Week Block (£45) or Drop-In (£12) in menu</li>
                 <li>Keystone Community Church</li>
               </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('Beginners Pilates')">Details / Booking</button>
+              <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Keystone)')">Details / Booking</button>
             </div>
 
             <!-- 8-CLASS PASS (£80) -->
@@ -560,7 +560,7 @@
           <label for="booking-venue">Select Venue & Session Time *</label>
           <select id="booking-venue" name="Preferred Venue and Time" required>
             <option value="Goring Tuesday 6:15 PM (Goring Methodist Church)">Goring Methodist Church — Tuesdays at 6:15 PM (4-Week Pilates & Strength)</option>
-            <option value="Keystone Wednesday 9:30 AM (Keystone Community Church)">Keystone Community Church — Wednesdays at 9:30 AM (Beginners Pilates - Starts 7th Jan)</option>
+            <option value="Keystone Wednesday 9:30 AM (Keystone Community Church)">Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength - Starts 7th Jan)</option>
             <option value="Angmering Friday 11:00 AM (Angmering Community Centre)">Angmering Community Centre — Fridays at 11:00 AM (4-Week Pilates & Strength)</option>
           </select>
         </div>
@@ -677,7 +677,7 @@
     // VENUE DROPDOWN OPTIONS
     const allVenueOptions = [
       { value: 'Goring Tuesday 6:15 PM (Goring Methodist Church)', label: 'Goring Methodist Church — Tuesdays at 6:15 PM (4-Week Pilates & Strength)' },
-      { value: 'Keystone Wednesday 9:30 AM (Keystone Community Church)', label: 'Keystone Community Church — Wednesdays at 9:30 AM (Beginners Pilates - Starts 7th Jan)' },
+      { value: 'Keystone Wednesday 9:30 AM (Keystone Community Church)', label: 'Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength - Starts 7th Jan)' },
       { value: 'Angmering Friday 11:00 AM (Angmering Community Centre)', label: 'Angmering Community Centre — Fridays at 11:00 AM (4-Week Pilates & Strength)' }
     ];
 
@@ -705,9 +705,9 @@
           { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
-      'Beginners Pilates': {
+      '4-Week Pilates & Strength (Keystone)': {
         time: 'Valid for 5 Weeks • Keystone Community Church (Wednesdays 9:30 AM, starts 7th Jan)',
-        description: '1st class free. Learn Pilates basics at a steady pace with the 4-Week Block (£45, valid for 5 weeks) or choose £12 Drop-In.',
+        description: '1st class free. Start any week with the 4-Week Block (£45, valid for 5 weeks) or choose £12 Drop-In.',
         allowedVenues: ['Keystone Wednesday 9:30 AM (Keystone Community Church)'],
         defaultVenue: 'Keystone Wednesday 9:30 AM (Keystone Community Church)',
         defaultDate: '2027-01-07',
