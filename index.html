@@ -417,7 +417,7 @@
           </div>
 
           <div class="new-joiner-notice">
-            <strong>1st Class Free!</strong> Start any week with a <strong>4-Week Pilates & Strength Block (£45, valid for 5 weeks)</strong>—or book a <strong>£12 Drop-In</strong>.
+            <strong>1st Class Free!</strong> Try your first class free, then continue with a <strong>4-Week Pilates & Strength Block (£45, valid for 5 weeks)</strong>—or book a <strong>£12 Drop-In</strong>.
           </div>
 
           <h3 class="subsection-title">Select Your Package</h3>
@@ -430,13 +430,13 @@
               <div class="badge-popular">1st Class Free</div>
               <div class="membership-name">4-Week Pilates & Strength</div>
               <div class="card-location">Goring Methodist Church • Tue 6:15 PM</div>
-              <div class="card-meta-line">Format: 4-Week Block (Valid 5 Weeks)</div>
+              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
               <div class="membership-price">£45</div>
-              <div class="card-next-step">Start any week • £12 Drop-In in booking menu</div>
+              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
               <ul class="membership-features">
-                <li>1st class free • start any week</li>
-                <li>Valid for 5 weeks from start date</li>
-                <li>4-Week Block (£45) or Drop-In (£12) in menu</li>
+                <li>1st class free, then 4-Week Block</li>
+                <li>Valid for 5 weeks from block start</li>
+                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
                 <li>Goring Methodist Church</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Goring)')">Details / Booking</button>
@@ -447,13 +447,13 @@
               <div class="badge-popular">1st Class Free</div>
               <div class="membership-name">4-Week Pilates & Strength</div>
               <div class="card-location">Angmering Community Centre • Fri 11:00 AM</div>
-              <div class="card-meta-line">Format: 4-Week Block (Valid 5 Weeks)</div>
+              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
               <div class="membership-price">£45</div>
-              <div class="card-next-step">Start any week • £12 Drop-In in booking menu</div>
+              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
               <ul class="membership-features">
-                <li>1st class free • start any week</li>
-                <li>Valid for 5 weeks from start date</li>
-                <li>4-Week Block (£45) or Drop-In (£12) in menu</li>
+                <li>1st class free, then 4-Week Block</li>
+                <li>Valid for 5 weeks from block start</li>
+                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
                 <li>Angmering Community Centre</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Angmering)')">Details / Booking</button>
@@ -464,13 +464,13 @@
               <div class="badge-popular">Starts Weds 7th Jan</div>
               <div class="membership-name">4-Week Pilates & Strength</div>
               <div class="card-location">Keystone Community Church • Wed 9:30 AM</div>
-              <div class="card-meta-line">Format: 4-Week Block (Valid 5 Weeks)</div>
+              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
               <div class="membership-price">£45</div>
-              <div class="card-next-step">Start any week • £12 Drop-In in booking menu</div>
+              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
               <ul class="membership-features">
-                <li>1st class free • start any week</li>
-                <li>Valid for 5 weeks from start date</li>
-                <li>4-Week Block (£45) or Drop-In (£12) in menu</li>
+                <li>1st class free, then 4-Week Block</li>
+                <li>Valid for 5 weeks from block start</li>
+                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
                 <li>Keystone Community Church</li>
               </ul>
               <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Keystone)')">Details / Booking</button>
@@ -645,7 +645,7 @@
           </div>
         </div>
 
-        <button type="submit" id="master-submit-btn" class="row-book-btn" style="padding: 0.8rem; font-size: 0.8rem;">Complete Registration & Pay via Stripe &rarr;</button>
+        <button type="submit" id="master-submit-btn" class="row-book-btn" style="padding: 0.8rem; font-size: 0.8rem;">Complete Registration &rarr;</button>
       </form>
     </div>
   </div>
@@ -686,33 +686,36 @@
     // MASTER CLASS DEFINITIONS WITH DESCRIPTIONS & PAYMENT LINKS
     const allClassData = {
       '4-Week Pilates & Strength (Goring)': {
-        time: 'Valid for 5 Weeks • Goring Methodist Church (Tuesdays 6:15 PM)',
-        description: '1st class free. Start any week with the 4-Week Block (£45, valid for 5 weeks) or choose £12 Drop-In.',
+        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Goring Methodist Church (Tuesdays 6:15 PM)',
+        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
         allowedVenues: ['Goring Tuesday 6:15 PM (Goring Methodist Church)'],
         defaultVenue: 'Goring Tuesday 6:15 PM (Goring Methodist Church)',
         passes: [
-          { label: '4-Week Block — £45 (1st Class Free, Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
           { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
       '4-Week Pilates & Strength (Angmering)': {
-        time: 'Valid for 5 Weeks • Angmering Community Centre (Fridays 11:00 AM)',
-        description: '1st class free. Start any week with the 4-Week Block (£45, valid for 5 weeks) or choose £12 Drop-In.',
+        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Angmering Community Centre (Fridays 11:00 AM)',
+        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
         allowedVenues: ['Angmering Friday 11:00 AM (Angmering Community Centre)'],
         defaultVenue: 'Angmering Friday 11:00 AM (Angmering Community Centre)',
         passes: [
-          { label: '4-Week Block — £45 (1st Class Free, Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
           { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
       '4-Week Pilates & Strength (Keystone)': {
-        time: 'Valid for 5 Weeks • Keystone Community Church (Wednesdays 9:30 AM, starts 7th Jan)',
-        description: '1st class free. Start any week with the 4-Week Block (£45, valid for 5 weeks) or choose £12 Drop-In.',
+        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Keystone Community Church (Wednesdays 9:30 AM, starts 7th Jan)',
+        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
         allowedVenues: ['Keystone Wednesday 9:30 AM (Keystone Community Church)'],
         defaultVenue: 'Keystone Wednesday 9:30 AM (Keystone Community Church)',
         defaultDate: '2027-01-07',
         passes: [
-          { label: '4-Week Block — £45 (1st Class Free, Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
           { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
