@@ -205,7 +205,7 @@
 
     /* NEW JOINER NOTICE */
     .new-joiner-notice {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto 1.8rem auto;
       padding: 1.1rem 1.4rem;
       background-color: #F7EBE8;
@@ -220,7 +220,7 @@
     /* SCHEDULE ITEM LIST FORMAT */
     .schedule-list-container {
       max-width: 760px;
-      margin: 0 auto 2.2rem auto;
+      margin: 0 auto 2rem auto;
       text-align: center;
       padding: 1.4rem 1.2rem;
       background-color: #FFFFFF;
@@ -249,46 +249,296 @@
       line-height: 1.5;
     }
 
-    /* MEMBERSHIPS GRID */
-    .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-    .membership-card { background: #FFFFFF; border: 2px solid var(--border-color); border-radius: 8px; padding: 2rem 1.5rem; text-align: center; position: relative; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
-    .membership-card.featured { border-color: var(--primary-rose); box-shadow: 0 4px 20px rgba(201, 157, 151, 0.2); }
-    .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary-rose); color: white; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 0.2rem 0.8rem; border-radius: 12px; white-space: nowrap; }
-    .membership-name { font-family: var(--font-heading); font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 0.35rem; }
-    .card-location {
-      display: inline-block;
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-color);
-      color: var(--primary-dark);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 4px;
-      margin-bottom: 0.65rem;
-      line-height: 1.35;
+    /* CALENDAR-FIRST BOOKING */
+    .calendar-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
     }
-    .card-meta-line {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-    }
-    .membership-price { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.35rem; }
-    .card-next-step {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--accent-green);
-      background: var(--bg-stone);
-      border-radius: 4px;
-      padding: 0.45rem 0.6rem;
+
+    .venue-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
       margin-bottom: 1.2rem;
     }
-    .membership-features { list-style: none; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dark); text-align: left; }
-    .membership-features li { padding: 0.4rem 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 0.5rem; }
-    .membership-features li:last-child { border-bottom: none; }
-    .membership-features li::before { content: "✓"; color: var(--accent-green); font-weight: bold; }
 
-    .row-book-btn { font-family: var(--font-body); background-color: var(--accent-green); color: #FFFFFF; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.7rem 1.2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; width: 100%; }
+    .venue-pill {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .venue-pill:hover { border-color: var(--primary-rose); }
+    .venue-pill.active {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+    }
+
+    .calendar-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .calendar-month-label {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .calendar-nav-btn {
+      font-family: var(--font-body);
+      background: var(--bg-stone);
+      border: 1px solid var(--border-color);
+      color: var(--primary-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .calendar-nav-btn:hover { background: #F7EBE8; border-color: var(--primary-rose); }
+
+    .calendar-weekdays, .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .calendar-weekdays div {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      padding-bottom: 0.4rem;
+    }
+
+    .cal-day {
+      min-height: 62px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 6px 2px;
+      font-size: 0.85rem;
+      background: transparent;
+      color: #CBD5E0;
+    }
+
+    .cal-day.empty { visibility: hidden; }
+
+    .cal-day.has-class {
+      background: var(--bg-stone);
+      border-color: var(--border-color);
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cal-day.has-class:hover {
+      border-color: var(--primary-rose);
+      background: #F7EBE8;
+    }
+
+    .cal-day.has-class.selected {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .cal-day.past {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 4px;
+      background: var(--primary-rose);
+    }
+
+    .cal-day.has-class.selected .cal-day-dot {
+      background: var(--accent-green);
+    }
+
+    .cal-day-tag {
+      font-size: 0.62rem;
+      font-weight: 500;
+      margin-top: 2px;
+      color: var(--text-muted);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .cal-day.has-class.selected .cal-day-tag {
+      color: #EAE5DE;
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* SELECTED DATE PANEL */
+    .selected-date-panel {
+      margin-top: 1.25rem;
+      background: #FFFFFF;
+      border: 2px solid var(--primary-rose);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 18px rgba(201, 157, 151, 0.16);
+      display: none;
+    }
+
+    .selected-date-panel.active { display: block; }
+
+    .selected-date-meta {
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .selected-date-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .selected-date-sub {
+      font-size: 0.88rem;
+      color: var(--accent-green);
+      font-weight: 500;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      flex-wrap: wrap;
+    }
+
+    .option-info h4 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .option-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .option-price-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .option-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    /* FLEXIBLE 8-CLASS PASS BANNER */
+    .pass-banner {
+      max-width: 760px;
+      margin: 1.5rem auto 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pass-banner-text h4 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .pass-banner-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .row-book-btn {
+      font-family: var(--font-body);
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.65rem 1.15rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+    }
     .row-book-btn:hover { background-color: #2C7A7B; }
+    .row-book-btn.full-width { width: 100%; }
+
     .details-toggle-btn { font-family: var(--font-body); background: var(--bg-stone); border: 1px solid var(--border-color); color: var(--text-dark); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.5rem 0.9rem; border-radius: 4px; cursor: pointer; }
 
     /* QUALIFICATIONS LIST */
@@ -332,8 +582,13 @@
 
     footer { background: var(--primary-dark); color: #A0AEC0; padding: 2rem; text-align: center; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .section-title { font-size: 1.35rem; }
+      .cal-day { min-height: 50px; font-size: 0.8rem; }
+      .cal-day-tag { display: none; }
+      .option-row { flex-direction: column; align-items: flex-start; }
+      .option-price-wrap { width: 100%; justify-content: space-between; }
+      .pass-banner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -411,87 +666,60 @@
             <div class="schedule-list-label">Weekly Class Schedule</div>
             <ul class="schedule-list">
               <li>4-Week Pilates & Strength — Goring Methodist Church (Tuesdays at 6:15 PM)</li>
-              <li>4-Week Pilates & Strength — Keystone Community Church (Wednesdays at 9:30 AM, starts 7th Jan)</li>
+              <li>4-Week Pilates & Strength — Keystone Community Church (Wednesdays at 9:30 AM)</li>
               <li>4-Week Pilates & Strength — Angmering Community Centre (Fridays at 11:00 AM)</li>
             </ul>
           </div>
 
           <div class="new-joiner-notice">
-            <strong>1st Class Free!</strong> Try your first class free, then continue with a <strong>4-Week Pilates & Strength Block (£45, valid for 5 weeks)</strong>—or book a <strong>£12 Drop-In</strong>.
+            <strong>1st Class Free!</strong> Pick any available date below to try your first class free, then continue with a <strong>4-Week Pilates & Strength Block (£45, valid for 5 weeks)</strong>—or book a <strong>£12 Drop-In</strong>.
           </div>
 
-          <h3 class="subsection-title">Select Your Package</h3>
+          <h3 class="subsection-title">Choose a Date to Book</h3>
 
-          <!-- MEMBERSHIPS & COURSE OPTIONS GRID -->
-          <div class="membership-grid">
-
-            <!-- 4-WEEK PILATES & STRENGTH (GORING) -->
-            <div class="membership-card featured">
-              <div class="badge-popular">1st Class Free</div>
-              <div class="membership-name">4-Week Pilates & Strength</div>
-              <div class="card-location">Goring Methodist Church • Tue 6:15 PM</div>
-              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
-              <div class="membership-price">£45</div>
-              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
-              <ul class="membership-features">
-                <li>1st class free, then 4-Week Block</li>
-                <li>Valid for 5 weeks from block start</li>
-                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
-                <li>Goring Methodist Church</li>
-              </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Goring)')">Details / Booking</button>
+          <!-- CALENDAR-FIRST BOOKING INTERFACE -->
+          <div class="calendar-wrapper">
+            <div class="venue-filter-bar" id="venueFilterBar">
+              <button type="button" class="venue-pill active" onclick="setVenueFilter('all', this)">All Venues</button>
+              <button type="button" class="venue-pill" onclick="setVenueFilter('goring', this)">Goring (Tue)</button>
+              <button type="button" class="venue-pill" onclick="setVenueFilter('keystone', this)">Keystone (Wed)</button>
+              <button type="button" class="venue-pill" onclick="setVenueFilter('angmering', this)">Angmering (Fri)</button>
             </div>
 
-            <!-- 4-WEEK PILATES & STRENGTH (ANGMERING) -->
-            <div class="membership-card featured">
-              <div class="badge-popular">1st Class Free</div>
-              <div class="membership-name">4-Week Pilates & Strength</div>
-              <div class="card-location">Angmering Community Centre • Fri 11:00 AM</div>
-              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
-              <div class="membership-price">£45</div>
-              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
-              <ul class="membership-features">
-                <li>1st class free, then 4-Week Block</li>
-                <li>Valid for 5 weeks from block start</li>
-                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
-                <li>Angmering Community Centre</li>
-              </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Angmering)')">Details / Booking</button>
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <button type="button" class="calendar-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">&larr;</button>
+                <div class="calendar-month-label" id="calendarMonthLabel">January 2027</div>
+                <button type="button" class="calendar-nav-btn" onclick="changeMonth(1)" aria-label="Next month">&rarr;</button>
+              </div>
+
+              <div class="calendar-weekdays">
+                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+
+              <div class="calendar-legend">
+                <span>Tap any highlighted <strong>Tue, Wed or Fri</strong> to view booking options.</span>
+              </div>
             </div>
 
-            <!-- 4-WEEK PILATES & STRENGTH (KEYSTONE) -->
-            <div class="membership-card featured">
-              <div class="badge-popular">Starts Weds 7th Jan</div>
-              <div class="membership-name">4-Week Pilates & Strength</div>
-              <div class="card-location">Keystone Community Church • Wed 9:30 AM</div>
-              <div class="card-meta-line">First class free • then 4-Week Block (valid 5 weeks)</div>
-              <div class="membership-price">£45</div>
-              <div class="card-next-step">Start with a Free 1st Class • then £45 block or £12 Drop-In</div>
-              <ul class="membership-features">
-                <li>1st class free, then 4-Week Block</li>
-                <li>Valid for 5 weeks from block start</li>
-                <li>Free 1st Class, £45 Block & £12 Drop-In in menu</li>
-                <li>Keystone Community Church</li>
-              </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('4-Week Pilates & Strength (Keystone)')">Details / Booking</button>
+            <!-- REVEALED BOOKING OPTIONS FOR SELECTED DATE -->
+            <div class="selected-date-panel" id="selectedDatePanel">
+              <div class="selected-date-meta">
+                <div class="selected-date-title" id="selectedDateTitle"></div>
+                <div class="selected-date-sub" id="selectedDateSub"></div>
+              </div>
+              <div class="option-list" id="selectedDateOptions"></div>
             </div>
+          </div>
 
-            <!-- 8-CLASS PASS (£80) -->
-            <div class="membership-card">
-              <div class="membership-name">8-Class Pass</div>
-              <div class="card-location">Goring Methodist Church or Angmering Community Centre</div>
-              <div class="card-meta-line">Format: Flexible 8-Class Pack</div>
-              <div class="membership-price">£80</div>
-              <div class="card-next-step">Valid 3 months from purchase date</div>
-              <ul class="membership-features">
-                <li>Eight 50-minute classes</li>
-                <li>Use flexibly across Goring or Angmering</li>
-                <li>No weekly tie-in required</li>
-                <li>Valid for 3 months from purchase</li>
-              </ul>
-              <button class="row-book-btn" onclick="openMasterBooking('8-Class Pass')">Details / Booking</button>
+          <!-- FLEXIBLE 8-CLASS PASS BANNER -->
+          <div class="pass-banner">
+            <div class="pass-banner-text">
+              <h4>Want Flexibility? 8-Class Pass — £80</h4>
+              <p>Eight 50-minute classes valid for 3 months across Goring Methodist Church & Angmering Community Centre.</p>
             </div>
-
+            <button type="button" class="row-book-btn" onclick="openMasterBooking('8-Class Pass')">Book 8-Class Pass</button>
           </div>
         </div>
       </section>
@@ -542,30 +770,27 @@
 
   </div>
 
-  <!-- SINGLE MASTER BOOKING MODAL FOR EXACT CLASS -->
+  <!-- SINGLE MASTER BOOKING MODAL -->
   <div class="modal-overlay" id="masterBookingModal">
     <div class="modal">
       <button class="close-btn" onclick="closeMasterModal()">&times;</button>
       
       <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Class Booking & Waiver</h3>
 
-      <!-- Displays exact selected package banner details -->
       <div class="chosen-class-banner" id="chosen-class-banner-text"></div>
 
       <form id="masterBookingForm" action="https://formspree.io/f/xnpaqban" method="POST" novalidate>
         <input type="hidden" name="Package Selected" id="form-class-input">
 
-        <!-- VENUE & SCHEDULE SELECTION DROPDOWN WITH DAYS & TIMES -->
         <div class="form-group">
           <label for="booking-venue">Select Venue & Session Time *</label>
           <select id="booking-venue" name="Preferred Venue and Time" required>
             <option value="Goring Tuesday 6:15 PM (Goring Methodist Church)">Goring Methodist Church — Tuesdays at 6:15 PM (4-Week Pilates & Strength)</option>
-            <option value="Keystone Wednesday 9:30 AM (Keystone Community Church)">Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength - Starts 7th Jan)</option>
+            <option value="Keystone Wednesday 9:30 AM (Keystone Community Church)">Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength)</option>
             <option value="Angmering Friday 11:00 AM (Angmering Community Centre)">Angmering Community Centre — Fridays at 11:00 AM (4-Week Pilates & Strength)</option>
           </select>
         </div>
 
-        <!-- CALENDAR DATE PICKER -->
         <div class="form-group">
           <label for="booking-start-date">Select Start Date / First Class Date *</label>
           <input type="date" id="booking-start-date" name="Selected Start Date" required>
@@ -645,7 +870,7 @@
           </div>
         </div>
 
-        <button type="submit" id="master-submit-btn" class="row-book-btn" style="padding: 0.8rem; font-size: 0.8rem;">Complete Registration &rarr;</button>
+        <button type="submit" id="master-submit-btn" class="row-book-btn full-width" style="padding: 0.8rem; font-size: 0.8rem;">Complete Registration &rarr;</button>
       </form>
     </div>
   </div>
@@ -674,59 +899,210 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // STRIPE LINKS
+    const BLOCK_45_STRIPE_URL = 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m';
+    const PASS_80_STRIPE_URL = 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k';
+    const DROP_IN_12_STRIPE_URL = 'REPLACE_WITH_12_POUND_DROP_IN_STRIPE_LINK';
+
     // VENUE DROPDOWN OPTIONS
     const allVenueOptions = [
       { value: 'Goring Tuesday 6:15 PM (Goring Methodist Church)', label: 'Goring Methodist Church — Tuesdays at 6:15 PM (4-Week Pilates & Strength)' },
-      { value: 'Keystone Wednesday 9:30 AM (Keystone Community Church)', label: 'Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength - Starts 7th Jan)' },
+      { value: 'Keystone Wednesday 9:30 AM (Keystone Community Church)', label: 'Keystone Community Church — Wednesdays at 9:30 AM (4-Week Pilates & Strength)' },
       { value: 'Angmering Friday 11:00 AM (Angmering Community Centre)', label: 'Angmering Community Centre — Fridays at 11:00 AM (4-Week Pilates & Strength)' }
     ];
 
-    const DROP_IN_12_STRIPE_URL = 'REPLACE_WITH_12_POUND_DROP_IN_STRIPE_LINK';
-
-    // MASTER CLASS DEFINITIONS WITH DESCRIPTIONS & PAYMENT LINKS
+    // MASTER CLASS DEFINITIONS
     const allClassData = {
       '4-Week Pilates & Strength (Goring)': {
-        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Goring Methodist Church (Tuesdays 6:15 PM)',
-        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
+        venueKey: 'goring',
+        shortTag: 'Goring',
+        weekday: 2, // Tuesday
+        time: 'Goring Methodist Church • Tuesdays at 6:15 PM',
+        description: 'Try your 1st class free, then continue with the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
         allowedVenues: ['Goring Tuesday 6:15 PM (Goring Methodist Church)'],
         defaultVenue: 'Goring Tuesday 6:15 PM (Goring Methodist Church)',
         passes: [
-          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
-          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
-          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
-        ]
-      },
-      '4-Week Pilates & Strength (Angmering)': {
-        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Angmering Community Centre (Fridays 11:00 AM)',
-        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
-        allowedVenues: ['Angmering Friday 11:00 AM (Angmering Community Centre)'],
-        defaultVenue: 'Angmering Friday 11:00 AM (Angmering Community Centre)',
-        passes: [
-          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
-          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
-          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', desc: 'Try your first session with no upfront payment', price: '£0', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', desc: 'Four 50-minute classes, valid for 5 weeks from start date', price: '£45', stripeUrl: BLOCK_45_STRIPE_URL },
+          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', desc: 'One-off 50-minute class', price: '£12', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
       '4-Week Pilates & Strength (Keystone)': {
-        time: '1st Class Free, Then 4-Week Block (Valid 5 Weeks) • Keystone Community Church (Wednesdays 9:30 AM, starts 7th Jan)',
-        description: 'Start with your free 1st class, then move onto the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
+        venueKey: 'keystone',
+        shortTag: 'Keystone',
+        weekday: 3, // Wednesday
+        time: 'Keystone Community Church • Wednesdays at 9:30 AM',
+        description: 'Try your 1st class free, then continue with the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
         allowedVenues: ['Keystone Wednesday 9:30 AM (Keystone Community Church)'],
         defaultVenue: 'Keystone Wednesday 9:30 AM (Keystone Community Church)',
-        defaultDate: '2027-01-07',
         passes: [
-          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', stripeUrl: '' },
-          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', stripeUrl: 'https://buy.stripe.com/5kQ3cxd9X3XOfyP0I47N60m' },
-          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', stripeUrl: DROP_IN_12_STRIPE_URL }
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', desc: 'Try your first session with no upfront payment', price: '£0', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', desc: 'Four 50-minute classes, valid for 5 weeks from start date', price: '£45', stripeUrl: BLOCK_45_STRIPE_URL },
+          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', desc: 'One-off 50-minute class', price: '£12', stripeUrl: DROP_IN_12_STRIPE_URL }
+        ]
+      },
+      '4-Week Pilates & Strength (Angmering)': {
+        venueKey: 'angmering',
+        shortTag: 'Angmering',
+        weekday: 5, // Friday
+        time: 'Angmering Community Centre • Fridays at 11:00 AM',
+        description: 'Try your 1st class free, then continue with the 4-Week Block (£45, valid for 5 weeks)—or choose £12 Drop-In.',
+        allowedVenues: ['Angmering Friday 11:00 AM (Angmering Community Centre)'],
+        defaultVenue: 'Angmering Friday 11:00 AM (Angmering Community Centre)',
+        passes: [
+          { label: '1st Class Free — £0 (Trial Entry)', value: '1st Class Free (£0)', desc: 'Try your first session with no upfront payment', price: '£0', stripeUrl: '' },
+          { label: '4-Week Block — £45 (Valid 5 Weeks)', value: '4-Week Block (£45)', desc: 'Four 50-minute classes, valid for 5 weeks from start date', price: '£45', stripeUrl: BLOCK_45_STRIPE_URL },
+          { label: 'Drop-In — £12 (Single Class)', value: 'Drop-In (£12)', desc: 'One-off 50-minute class', price: '£12', stripeUrl: DROP_IN_12_STRIPE_URL }
         ]
       },
       '8-Class Pass': {
-        time: 'Valid for 3 Months from Purchase Date • Either Venue',
-        description: 'Valid for 3 months from purchase date. Use your 8 classes at either Goring Methodist Church or Angmering Community Centre.',
+        time: 'Valid for 3 Months from Purchase Date • Goring or Angmering',
+        description: 'Eight 50-minute classes valid for 3 months from purchase date. Use flexibly across Goring Methodist Church or Angmering Community Centre.',
         passes: [
-          { label: '8-Class Pass — £80 (Valid 3 Months)', value: '8-Class Pass (£80)', stripeUrl: 'https://buy.stripe.com/9B63cx0nb3XO4Ub9eA7N60k' }
+          { label: '8-Class Pass — £80 (Valid 3 Months)', value: '8-Class Pass (£80)', stripeUrl: PASS_80_STRIPE_URL }
         ]
       }
     };
+
+    // CALENDAR STATE
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let activeVenueFilter = 'all';
+    let selectedDateIso = null;
+
+    const weekdayToClassKey = {
+      2: '4-Week Pilates & Strength (Goring)',
+      3: '4-Week Pilates & Strength (Keystone)',
+      5: '4-Week Pilates & Strength (Angmering)'
+    };
+
+    function formatIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatReadableDate(dateObj) {
+      return dateObj.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function setVenueFilter(venueKey, btnEl) {
+      activeVenueFilter = venueKey;
+      document.querySelectorAll('.venue-pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      selectedDateIso = null;
+      document.getElementById('selectedDatePanel').classList.remove('active');
+      renderCalendar();
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      document.getElementById('calendarMonthLabel').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-day empty';
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(viewYear, viewMonth, day);
+        const weekday = cellDate.getDay(); // 0=Sun..6=Sat
+        const classKey = weekdayToClassKey[weekday];
+        const cellIso = formatIsoDate(cellDate);
+        const isPast = cellDate < today;
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        cell.textContent = day;
+
+        const matchesFilter = classKey && (
+          activeVenueFilter === 'all' ||
+          allClassData[classKey].venueKey === activeVenueFilter
+        );
+
+        if (matchesFilter) {
+          cell.classList.add('has-class');
+          if (isPast) cell.classList.add('past');
+          if (selectedDateIso === cellIso) cell.classList.add('selected');
+
+          const dot = document.createElement('span');
+          dot.className = 'cal-day-dot';
+          cell.appendChild(dot);
+
+          const tag = document.createElement('span');
+          tag.className = 'cal-day-tag';
+          tag.textContent = allClassData[classKey].shortTag;
+          cell.appendChild(tag);
+
+          if (!isPast) {
+            cell.addEventListener('click', () => selectCalendarDate(cellDate, classKey));
+          }
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function selectCalendarDate(dateObj, classKey) {
+      selectedDateIso = formatIsoDate(dateObj);
+      renderCalendar();
+
+      const data = allClassData[classKey];
+      document.getElementById('selectedDateTitle').textContent = `4-Week Pilates & Strength — ${formatReadableDate(dateObj)}`;
+      document.getElementById('selectedDateSub').textContent = data.time;
+
+      const optionsWrap = document.getElementById('selectedDateOptions');
+      optionsWrap.innerHTML = '';
+
+      data.passes.forEach(opt => {
+        const row = document.createElement('div');
+        row.className = 'option-row';
+        row.innerHTML = `
+          <div class="option-info">
+            <h4>${opt.value}</h4>
+            <p>${opt.desc}</p>
+          </div>
+          <div class="option-price-wrap">
+            <span class="option-price">${opt.price}</span>
+            <button type="button" class="row-book-btn">Select & Book</button>
+          </div>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          openMasterBooking(classKey, selectedDateIso, opt.value);
+        });
+        optionsWrap.appendChild(row);
+      });
+
+      const panel = document.getElementById('selectedDatePanel');
+      panel.classList.add('active');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     function updateSubmitButtonText() {
       const passSelect = document.getElementById('master-pass-type');
@@ -738,14 +1114,13 @@
         : "Complete Registration →";
     }
 
-    // OPEN MASTER BOOKING MODAL FOR EXACT PACKAGE
-    function openMasterBooking(className) {
+    // OPEN MASTER BOOKING MODAL
+    function openMasterBooking(className, presetDateIso = null, presetPassValue = null) {
       const data = allClassData[className];
       if (!data) return;
 
       document.getElementById('form-class-input').value = className;
 
-      // Populate Venue Dropdown based on allowedVenues
       const venueSelect = document.getElementById('booking-venue');
       venueSelect.innerHTML = '';
       const venuesToShow = data.allowedVenues
@@ -765,16 +1140,14 @@
         venueSelect.selectedIndex = 0;
       }
 
-      document.getElementById('booking-start-date').value = data.defaultDate || new Date().toISOString().split('T')[0];
+      document.getElementById('booking-start-date').value = presetDateIso || formatIsoDate(today);
 
-      // Set Banner Details in Modal
       document.getElementById('chosen-class-banner-text').innerHTML = `
         <h4 style="font-family: var(--font-heading); font-size:1.1rem; color:var(--primary-dark); margin-bottom:2px;">${className}</h4>
         <div style="font-weight:500; color:var(--accent-green); margin-bottom:2px;">${data.time}</div>
         <div style="font-size:0.8rem; border-top:1px solid var(--border-color); padding-top:4px; margin-top:4px;">${data.description}</div>
       `;
 
-      // Populate Passes
       const passSelect = document.getElementById('master-pass-type');
       passSelect.innerHTML = '';
       data.passes.forEach(opt => {
@@ -784,6 +1157,10 @@
         optionEl.dataset.stripeUrl = opt.stripeUrl;
         passSelect.appendChild(optionEl);
       });
+
+      if (presetPassValue) {
+        passSelect.value = presetPassValue;
+      }
 
       updateSubmitButtonText();
 
@@ -840,6 +1217,9 @@
         updateSubmitButtonText();
       }
     });
+
+    // INITIALIZE CALENDAR
+    renderCalendar();
   </script>
 
 </body>
